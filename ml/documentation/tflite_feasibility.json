@@ -1,0 +1,12 @@
+{
+  "ai_edge_torch": {
+    "tool": "ai_edge_torch",
+    "available": false,
+    "error": "ModuleNotFoundError: No module named 'ai_edge_torch'"
+  },
+  "onnx2tf": {
+    "tool": "onnx2tf",
+    "available": false,
+    "error": "ModuleNotFoundError: No module named 'onnx2tf'"
+  }
+}

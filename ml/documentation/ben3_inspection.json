@@ -1,0 +1,152 @@
+{
+  "pth": {
+    "file": "C:\\Users\\Arnob\\Desktop\\CUTORA\\ml\\weights\\ben3.pth",
+    "size_bytes": 464534494,
+    "sha256": "9cdac727cb8df75158fc996af8c311b5f61590e638710b6b8af3c6eee4f90e97",
+    "num_tensors": 371,
+    "total_params": 116106198,
+    "dtypes": {
+      "torch.float32": 355,
+      "torch.int64": 16
+    },
+    "encoder_tensor_count": 211,
+    "decoder_tensor_count": 160,
+    "sample_keys": [
+      "encoder.embeddings.cls_token",
+      "encoder.embeddings.mask_token",
+      "encoder.embeddings.register_tokens",
+      "encoder.embeddings.patch_embeddings.weight",
+      "encoder.embeddings.patch_embeddings.bias",
+      "encoder.layer.0.norm1.weight",
+      "encoder.layer.0.norm1.bias",
+      "encoder.layer.0.attention.k_proj.weight",
+      "encoder.layer.0.attention.v_proj.weight",
+      "encoder.layer.0.attention.v_proj.bias"
+    ]
+  },
+  "onnx": {
+    "file": "C:\\Users\\Arnob\\Desktop\\CUTORA\\ml\\weights\\ben3.onnx",
+    "size_bytes": 431727379,
+    "sha256": "a8aee342cb7742e95cf1a3251201608e0978701c6ddc39598ca1b6fce7ccd4f3",
+    "ir_version": 8,
+    "opset_imports": [
+      [
+        "ai.onnx",
+        17
+      ]
+    ],
+    "inputs": [
+      {
+        "name": "images",
+        "dims": [
+          "batch",
+          3,
+          1024,
+          1024
+        ],
+        "elem_type": 1
+      }
+    ],
+    "outputs": [
+      {
+        "name": "masks",
+        "dims": [
+          "batch",
+          3,
+          "Sigmoidmasks_dim_2",
+          "Sigmoidmasks_dim_3"
+        ],
+        "elem_type": 1
+      },
+      {
+        "name": "scores",
+        "dims": [
+          "batch",
+          3
+        ],
+        "elem_type": 1
+      }
+    ],
+    "num_nodes": 2215,
+    "unique_ops": [
+      "Add",
+      "Cast",
+      "Concat",
+      "Constant",
+      "ConstantOfShape",
+      "Conv",
+      "ConvTranspose",
+      "Cos",
+      "Div",
+      "Equal",
+      "Erf",
+      "Expand",
+      "Flatten",
+      "Gather",
+      "Gemm",
+      "GlobalAveragePool",
+      "Greater",
+      "If",
+      "LayerNormalization",
+      "Less",
+      "MatMul",
+      "Mul",
+      "Neg",
+      "Range",
+      "Relu",
+      "Reshape",
+      "Resize",
+      "Shape",
+      "Sigmoid",
+      "Sin",
+      "Size",
+      "Slice",
+      "Softmax",
+      "Sub",
+      "Tile",
+      "Transpose",
+      "Unsqueeze",
+      "Where"
+    ],
+    "op_counts": {
+      "Constant": 769,
+      "Unsqueeze": 236,
+      "Add": 164,
+      "Concat": 119,
+      "Shape": 118,
+      "Mul": 115,
+      "Gather": 108,
+      "Slice": 97,
+      "MatMul": 88,
+      "Reshape": 66,
+      "Cast": 64,
+      "Transpose": 60,
+      "Div": 40,
+      "Conv": 36,
+      "LayerNormalization": 22,
+      "Neg": 22,
+      "Relu": 20,
+      "Sub": 14,
+      "Softmax": 11,
+      "Erf": 11,
+      "Resize": 5,
+      "Expand": 4,
+      "Flatten": 3,
+      "ConvTranspose": 3,
+      "ConstantOfShape": 2,
+      "Equal": 2,
+      "Where": 2,
+      "Range": 2,
+      "If": 2,
+      "Gemm": 2,
+      "Size": 1,
+      "Greater": 1,
+      "Less": 1,
+      "Tile": 1,
+      "Cos": 1,
+      "Sin": 1,
+      "GlobalAveragePool": 1,
+      "Sigmoid": 1
+    }
+  }
+}

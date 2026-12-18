@@ -1,0 +1,95 @@
+{
+  "pt_load_s": 1.696,
+  "ort_load_s": 0.867,
+  "num_images": 7,
+  "mean_mae_0_1": 0.0,
+  "mean_iou": 0.999999,
+  "mean_pt_warm_s": 9.428,
+  "mean_ort_warm_s": 12.711,
+  "per_image": [
+    {
+      "image": "01_human_portrait.jpg",
+      "width": 1280,
+      "height": 1837,
+      "is_cold_start": true,
+      "pt_time_s": 8.915,
+      "ort_time_s": 12.361,
+      "mae_0_255": 1.7e-05,
+      "mae_0_1": 0.0,
+      "max_abs_diff_0_255": 1.0,
+      "iou_at_128": 1.0
+    },
+    {
+      "image": "02_complex_hair.jpg",
+      "width": 743,
+      "height": 687,
+      "is_cold_start": false,
+      "pt_time_s": 9.319,
+      "ort_time_s": 12.519,
+      "mae_0_255": 8e-06,
+      "mae_0_1": 0.0,
+      "max_abs_diff_0_255": 1.0,
+      "iou_at_128": 1.0
+    },
+    {
+      "image": "03_full_body_person.jpg",
+      "width": 1280,
+      "height": 853,
+      "is_cold_start": false,
+      "pt_time_s": 9.346,
+      "ort_time_s": 13.179,
+      "mae_0_255": 2.7e-05,
+      "mae_0_1": 0.0,
+      "max_abs_diff_0_255": 1.0,
+      "iou_at_128": 0.999993
+    },
+    {
+      "image": "04_product_photography.jpg",
+      "width": 1280,
+      "height": 720,
+      "is_cold_start": false,
+      "pt_time_s": 9.668,
+      "ort_time_s": 12.556,
+      "mae_0_255": 5.3e-05,
+      "mae_0_1": 0.0,
+      "max_abs_diff_0_255": 1.0,
+      "iou_at_128": 1.0
+    },
+    {
+      "image": "05_animals.jpg",
+      "width": 652,
+      "height": 515,
+      "is_cold_start": false,
+      "pt_time_s": 9.547,
+      "ort_time_s": 12.417,
+      "mae_0_255": 9e-06,
+      "mae_0_1": 0.0,
+      "max_abs_diff_0_255": 1.0,
+      "iou_at_128": 1.0
+    },
+    {
+      "image": "06_intricate_edges.jpg",
+      "width": 1280,
+      "height": 1746,
+      "is_cold_start": false,
+      "pt_time_s": 9.461,
+      "ort_time_s": 12.806,
+      "mae_0_255": 2.1e-05,
+      "mae_0_1": 0.0,
+      "max_abs_diff_0_255": 1.0,
+      "iou_at_128": 1.0
+    },
+    {
+      "image": "07_multiple_objects.jpg",
+      "width": 1280,
+      "height": 999,
+      "is_cold_start": false,
+      "pt_time_s": 9.224,
+      "ort_time_s": 12.787,
+      "mae_0_255": 2.1e-05,
+      "mae_0_1": 0.0,
+      "max_abs_diff_0_255": 1.0,
+      "iou_at_128": 1.0
+    }
+  ]
+}
