@@ -59,7 +59,7 @@ void main() {
       ),
     );
 
-    expect(find.text('Removing Background — BEN3 Inference'), findsOneWidget);
+    expect(find.text('Removing Background: BEN3 Inference'), findsOneWidget);
     expect(find.text('4s'), findsOneWidget);
     await tester.tap(find.text('Cancel'));
     expect(cancelled, isTrue);

@@ -6,7 +6,7 @@
 
 **Private, Offline-First AI Background Removal Studio for Windows & Android**
 
-Powered exclusively by the official **BEN3** (`DINOv3 ViT-B/16 + DPT`) neural matting engine — 100% local inference, zero cloud uploads, zero telemetry.
+Powered exclusively by the official **BEN3** (`DINOv3 ViT-B/16 + DPT`) neural matting engine: 100% local inference, zero cloud uploads, zero telemetry.
 
 [![Platform](https://img.shields.io/badge/Platform-Windows%20x64%20%7C%20Android%20ARM64-0A84FF?style=for-the-badge)](https://github.com/CodeByArnob/CUTORA/releases/latest)
 [![AI Engine](https://img.shields.io/badge/AI%20Engine-BEN3%20ONNX%20Runtime-30D158?style=for-the-badge)](https://huggingface.co/PramaLLC/BEN3)
@@ -30,7 +30,7 @@ Powered exclusively by the official **BEN3** (`DINOv3 ViT-B/16 + DPT`) neural ma
 
 **CUTORA** is a dual-platform creative studio built with Flutter and native **C++ (Windows)** / **Kotlin (Android)** inference pipelines. It runs the official PramaLLC **BEN3** (`ben3.onnx`, opset 17, `1024×1024` multi-hypothesis matting) model completely offline on your device after a one-time SHA-256-verified model download.
 
-> **Created by Arnobrazz** — Privacy-first local AI background removal & compositing studio.
+> **Created by Arnobrazz** | Privacy-first local AI background removal & compositing studio.
 
 ---
 

@@ -166,7 +166,7 @@ class _WindowsProcessingOverlayState extends State<WindowsProcessingOverlay>
                     const SizedBox(width: 12),
                     Expanded(
                       child: Text(
-                        'Removing Background — $stageLabel',
+                        'Removing Background: $stageLabel',
                         style: Theme.of(context).textTheme.titleMedium,
                       ),
                     ),
