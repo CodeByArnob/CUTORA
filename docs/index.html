@@ -9,148 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
   <style>
-    :root {
-      --bg-deep: #06080d;
-      --bg-base: #0a0e17;
-      --glass: rgba(18, 24, 38, 0.72);
-      --glass-strong: rgba(24, 32, 50, 0.84);
-      --rim-top: rgba(255, 255, 255, 0.22);
-      --rim: rgba(255, 255, 255, 0.10);
-      --accent: #0a84ff;
-      --accent-bright: #38bdf8;
-      --success: #30d158;
-      --ink: #f5f7fb;
-      --ink-2: #aab4c8;
-      --ink-3: #6b778d;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-
-    body {
-      background: var(--bg-deep);
-      color: var(--ink);
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-      line-height: 1.55;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* Ambient static light fields */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 0;
-      background:
-        radial-gradient(640px circle at 14% 8%, rgba(10, 132, 255, 0.15), transparent 60%),
-        radial-gradient(580px circle at 86% 22%, rgba(56, 189, 248, 0.10), transparent 60%),
-        radial-gradient(520px circle at 50% 92%, rgba(29, 78, 216, 0.10), transparent 60%);
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 0 24px;
-    }
-
-    /* Floating Glass Nav */
-    header {
-      position: sticky;
-      top: 16px;
-      z-index: 50;
-      padding: 0 24px;
-      margin-top: 16px;
-    }
-
-    .nav-bar {
-      max-width: 1112px;
-      margin: 0 auto;
-      height: 58px;
-      padding: 0 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      border-radius: 16px;
-      background: rgba(14, 19, 30, 0.78);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--rim);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 18px 40px rgba(0, 0, 0, 0.45);
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--ink);
-    }
-
-    .brand img {
-      width: 30px;
-      height: 30px;
-      border-radius: 8px;
-    }
-
-    .brand-name {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: 0.03em;
-    }
-
-    .brand-tag {
-      font-size: 10px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent-bright);
-      background: rgba(10, 132, 255, 0.16);
-      border: 1px solid rgba(10, 132, 255, 0.35);
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    nav {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-    }
-
-    nav a {
-      color: var(--ink-2);
-      text-decoration: none;
-      font-size: 13.5px;
-      font-weight: 500;
-      transition: color 0.18s ease;
-    }
-
-    nav a:hover { color: var(--ink); }
-
-    .nav-cta {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 8px 14px;
-      border-radius: 10px;
-      background: var(--accent);
-      color: #fff !important;
-      font-weight: 600 !important;
-      font-size: 13px !important;
-      box-shadow: 0 6px 20px rgba(10, 132, 255, 0.32);
-      transition: transform 0.15s ease, background 0.15s ease;
-    }
-
-    .nav-cta:hover {
-      background: #1a8cff;
-      transform: translateY(-1px);
-    }
-
-    /* Hero */
     .hero {
       padding: 72px 0 56px;
       display: grid;
@@ -178,7 +38,13 @@
       height: 7px;
       border-radius: 50%;
       background: var(--success);
-      box-shadow: 0 0 10px var(--success);
+      box-shadow: 0 0 12px var(--success);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.3); opacity: 0.7; }
     }
 
     h1 {
@@ -219,7 +85,7 @@
       font-size: 14px;
       font-weight: 600;
       text-decoration: none;
-      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.18s ease, border-color 0.18s ease;
     }
 
     .btn-primary {
@@ -236,14 +102,14 @@
 
     .btn-glass {
       background: var(--glass);
-      backdrop-filter: blur(16px);
+      backdrop-filter: blur(18px);
       color: var(--ink);
       border: 1px solid var(--rim-top);
     }
 
     .btn-glass:hover {
       transform: translateY(-2px);
-      border-color: rgba(255, 255, 255, 0.38);
+      border-color: rgba(255, 255, 255, 0.42);
     }
 
     .btn-meta {
@@ -262,19 +128,7 @@
       font-family: 'JetBrains Mono', monospace;
     }
 
-    /* Interactive Demo Card */
-    .glass-card {
-      background: var(--glass);
-      backdrop-filter: blur(22px);
-      -webkit-backdrop-filter: blur(22px);
-      border: 1px solid var(--rim);
-      border-radius: 22px;
-      box-shadow: inset 0 1px 0 var(--rim-top), 0 24px 60px rgba(0, 0, 0, 0.5);
-    }
-
-    .demo-shell {
-      padding: 14px;
-    }
+    .demo-shell { padding: 14px; }
 
     .demo-header {
       display: flex;
@@ -330,8 +184,27 @@
       pointer-events: none;
     }
 
-    .compare-original {
-      clip-path: inset(0 50% 0 0);
+    .compare-original { clip-path: inset(0 50% 0 0); }
+
+    .scan-beam {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 64px;
+      background: linear-gradient(180deg, transparent, rgba(56, 189, 248, 0.24), transparent);
+      pointer-events: none;
+      opacity: 0;
+      transform: translateY(-100%);
+    }
+
+    .scan-beam.active {
+      opacity: 1;
+      animation: scanSweep 2.6s ease-in-out infinite;
+    }
+
+    @keyframes scanSweep {
+      0% { transform: translateY(-80px); }
+      100% { transform: translateY(460px); }
     }
 
     .compare-divider {
@@ -414,14 +287,25 @@
       background-color: #1f2937;
     }
 
-    /* Sections */
-    section {
-      padding: 56px 0;
+    .scan-toggle {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-2);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--rim);
+      border-radius: 999px;
+      padding: 4px 10px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, color 0.15s ease;
     }
 
-    .section-head {
-      margin-bottom: 28px;
+    .scan-toggle.on {
+      color: var(--accent-bright);
+      border-color: rgba(56, 189, 248, 0.5);
     }
+
+    section { padding: 56px 0; }
+    .section-head { margin-bottom: 28px; }
 
     .section-kicker {
       font-family: 'JetBrains Mono', monospace;
@@ -450,11 +334,10 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      transition: transform 0.18s ease, border-color 0.18s ease;
     }
 
     .feature-card:hover {
-      transform: translateY(-3px);
+      transform: translateY(-4px);
       border-color: var(--rim-top);
     }
 
@@ -480,16 +363,13 @@
       font-size: 13.5px;
     }
 
-    /* Two-column specs & shortcuts */
     .split-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 20px;
     }
 
-    .panel-pad {
-      padding: 24px;
-    }
+    .panel-pad { padding: 24px; }
 
     table {
       width: 100%;
@@ -528,25 +408,6 @@
       color: var(--accent-bright);
     }
 
-    footer {
-      padding: 36px 0 48px;
-      border-top: 1px solid var(--rim);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      color: var(--ink-3);
-      font-size: 13px;
-    }
-
-    footer a {
-      color: var(--ink-2);
-      text-decoration: none;
-    }
-
-    footer a:hover { color: var(--ink); }
-
     @media (max-width: 920px) {
       .hero, .split-grid { grid-template-columns: 1fr; }
       .bento { grid-template-columns: 1fr 1fr; }
@@ -559,7 +420,11 @@
   </style>
 </head>
 <body>
-  <div class="ambient-bg"></div>
+  <div class="ambient-stage">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
 
   <header>
     <div class="nav-bar">
@@ -571,7 +436,7 @@
       <nav>
         <a href="#features">Features</a>
         <a href="#workflow">Shortcuts</a>
-        <a href="#architecture">Architecture</a>
+        <a href="privacy.html">Privacy</a>
         <a href="https://github.com/CodeByArnob/CUTORA" target="_blank" rel="noopener">GitHub</a>
         <a class="nav-cta" href="https://github.com/CodeByArnob/CUTORA/releases/latest" target="_blank" rel="noopener">Download</a>
       </nav>
@@ -580,7 +445,7 @@
 
   <main class="container">
     <section class="hero">
-      <div>
+      <div class="reveal visible">
         <div class="eyebrow">
           <span class="dot"></span>
           <span>100% Offline Local Inference via BEN3 (ONNX Runtime)</span>
@@ -617,7 +482,7 @@
         </div>
       </div>
 
-      <div class="glass-card demo-shell">
+      <div class="glass-card demo-shell reveal visible">
         <div class="demo-header">
           <div class="demo-dots"><span></span><span></span><span></span></div>
           <span>Real BEN3 Cutout Preview (Drag Slider)</span>
@@ -625,6 +490,7 @@
         <div class="compare-box" id="compareBox">
           <img src="assets/demo_cutout.png" alt="BEN3 Cutout Result" />
           <img class="compare-original" id="compareOriginal" src="assets/demo_original.jpg" alt="Original Image" />
+          <div class="scan-beam" id="scanBeam"></div>
           <div class="compare-divider" id="compareDivider"></div>
           <div class="compare-handle" id="compareHandle">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><polyline points="15 18 9 12 15 6"/></svg>
@@ -633,24 +499,24 @@
           <span class="pill-label pill-right">BEN3 Cutout</span>
         </div>
         <div class="demo-footer">
-          <span style="font-size: 12px; color: var(--ink-2);">Test Backdrop:</span>
           <div class="bg-swatches">
             <button class="swatch swatch-alpha active" data-bg="" title="Transparent Alpha" aria-label="Transparent"></button>
             <button class="swatch" data-bg="bg-obsidian" style="background:#0a0d14" title="Obsidian" aria-label="Obsidian"></button>
             <button class="swatch" data-bg="bg-blue" style="background:linear-gradient(135deg,#0f172a,#1d4ed8)" title="Studio Blue" aria-label="Studio Blue"></button>
             <button class="swatch" data-bg="bg-emerald" style="background:linear-gradient(135deg,#064e3b,#10b981)" title="Emerald" aria-label="Emerald"></button>
           </div>
+          <button class="scan-toggle" id="scanToggle" type="button">Scan FX</button>
         </div>
       </div>
     </section>
 
     <section id="features">
-      <div class="section-head">
+      <div class="section-head reveal">
         <div class="section-kicker">Windows &amp; Android Studio</div>
         <h2>Built for Real Post-Removal Work</h2>
       </div>
       <div class="bento">
-        <article class="glass-card feature-card">
+        <article class="glass-card feature-card reveal">
           <div class="feature-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
           </div>
@@ -658,7 +524,7 @@
           <p>Runs PramaLLC BEN3 (DINOv3 ViT-B/16 + DPT, 3-hypothesis argmax selection) locally via native C++ ONNX Runtime on Windows and Kotlin on Android.</p>
         </article>
 
-        <article class="glass-card feature-card">
+        <article class="glass-card feature-card reveal">
           <div class="feature-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18.37 2.63 14 7l-1.59-1.59a2 2 0 0 0-2.82 0L8 7l9 9 1.59-1.59a2 2 0 0 0 0-2.82L17 10l4.37-4.37a2.12 2.12 0 1 0-3-3Z"/><path d="M9 8c-2 3-4 3.5-7 4l8 10c2-1 6-5 6-7"/></svg>
           </div>
@@ -666,7 +532,7 @@
           <p>Clean up any leftover remnants manually with an interpolated soft brush, Ruby Quick-Mask overlay, Alpha Matte view, 800% zoom, stroke Undo/Redo, and Edge Feather.</p>
         </article>
 
-        <article class="glass-card feature-card">
+        <article class="glass-card feature-card reveal">
           <div class="feature-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2"/></svg>
           </div>
@@ -674,7 +540,7 @@
           <p>Add studio drop shadows, morphological sticker outlines, brightness/contrast/saturation tuning, horizontal flip, and custom image/gradient backdrops with C++ export parity.</p>
         </article>
 
-        <article class="glass-card feature-card">
+        <article class="glass-card feature-card reveal">
           <div class="feature-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
           </div>
@@ -682,7 +548,7 @@
           <p>Windows features a dark-only obsidian Liquid Glass workspace with custom Win32 frameless titlebar, Aero Snap, DPI scaling, and multi-image filmstrip queue.</p>
         </article>
 
-        <article class="glass-card feature-card">
+        <article class="glass-card feature-card reveal">
           <div class="feature-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1"/></svg>
           </div>
@@ -690,7 +556,7 @@
           <p>Drag-and-drop files from Explorer, paste directly from clipboard (Ctrl+V), copy transparent PNG cutouts (Ctrl+C), and export via native Windows file dialogs.</p>
         </article>
 
-        <article class="glass-card feature-card">
+        <article class="glass-card feature-card reveal">
           <div class="feature-icon">
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
           </div>
@@ -702,7 +568,7 @@
 
     <section id="workflow">
       <div class="split-grid">
-        <div class="glass-card panel-pad" id="architecture">
+        <div class="glass-card panel-pad reveal" id="architecture">
           <div class="section-kicker">Technical Stack</div>
           <h2 style="font-size: 22px;">Native Architecture</h2>
           <table>
@@ -719,7 +585,7 @@
           </table>
         </div>
 
-        <div class="glass-card panel-pad">
+        <div class="glass-card panel-pad reveal">
           <div class="section-kicker">Desktop Productivity</div>
           <h2 style="font-size: 22px;">Keyboard Shortcuts</h2>
           <table>
@@ -742,6 +608,7 @@
   <footer class="container">
     <div>CUTORA Studio by <strong style="color:var(--ink)">Arnobrazz</strong>. Powered by PramaLLC BEN3.</div>
     <div style="display:flex; gap:20px;">
+      <a href="privacy.html">Privacy Policy</a>
       <a href="https://github.com/CodeByArnob/CUTORA" target="_blank" rel="noopener">Source Code</a>
       <a href="https://github.com/CodeByArnob/CUTORA/releases" target="_blank" rel="noopener">Releases</a>
       <a href="https://huggingface.co/PramaLLC/BEN3" target="_blank" rel="noopener">BEN3 Model Card</a>
@@ -754,6 +621,8 @@
       const orig = document.getElementById('compareOriginal');
       const div = document.getElementById('compareDivider');
       const handle = document.getElementById('compareHandle');
+      const scanBeam = document.getElementById('scanBeam');
+      const scanToggle = document.getElementById('scanToggle');
       let dragging = false;
 
       function setPos(clientX) {
@@ -781,6 +650,26 @@
           btn.classList.add('active');
           box.classList.remove('bg-obsidian', 'bg-blue', 'bg-emerald');
           if (btn.dataset.bg) box.classList.add(btn.dataset.bg);
+        });
+      });
+
+      scanToggle.addEventListener('click', () => {
+        const active = scanBeam.classList.toggle('active');
+        scanToggle.classList.toggle('on', active);
+      });
+
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) e.target.classList.add('visible');
+        });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.reveal').forEach((el) => obs.observe(el));
+
+      document.querySelectorAll('.glass-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const r = card.getBoundingClientRect();
+          card.style.setProperty('--mx', (e.clientX - r.left) + 'px');
+          card.style.setProperty('--my', (e.clientY - r.top) + 'px');
         });
       });
     })();
